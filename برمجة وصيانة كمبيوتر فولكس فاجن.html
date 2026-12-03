@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برمجة وصيانة كمبيوتر فولكس فاجن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#0b1a33; --muted:#52607a;
+  --navy:#001e50; --blue:#0a6fd6; --line:#d6dce8; --amber:#f5a300; --on-navy:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1220; --surface:#111c31; --ink:#eaf0fb; --muted:#9aa9c4; --navy:#06173a; --blue:#4da3ff; --line:#233453; --amber:#ffb81f;
+}}
+:root[data-theme="dark"]{--bg:#0a1220; --surface:#111c31; --ink:#eaf0fb; --muted:#9aa9c4; --navy:#06173a; --blue:#4da3ff; --line:#233453; --amber:#ffb81f}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans-serif;line-height:1.8;font-size:17px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:var(--on-navy)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px}
+.brand{font-weight:900;font-size:20px}
+nav a.call{background:var(--amber);color:#1a1200;text-decoration:none;font-weight:800;padding:8px 18px;border-radius:999px}
+.hero{padding:48px 0 72px;display:grid;gap:36px;grid-template-columns:1.2fr 1fr;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.2;font-weight:900;margin:0 0 16px}
+.hero p{color:#c3d1ee;max-width:46ch;margin:0 0 24px}
+.btn{display:inline-block;background:var(--amber);color:#1a1200;font-weight:800;padding:12px 26px;border-radius:10px;text-decoration:none;border:0;font-family:inherit;font-size:17px;cursor:pointer}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* dashboard warning lights: the memorable element */
+.dash{background:#050d1f;border:1px solid #1c2c52;border-radius:24px;padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.light{text-align:center;font-size:13px;color:#c3d1ee}
+.light i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;border:2px solid currentColor;font-style:normal;font-size:26px}
+.light.on{color:var(--amber)}.light.off{color:#3b4d78}
+.light.on i{animation:glow 2.4s ease-in-out 1 both;box-shadow:0 0 18px rgba(245,163,0,.45)}
+@keyframes glow{0%{box-shadow:none;opacity:.3}60%{opacity:1}100%{box-shadow:0 0 18px rgba(245,163,0,.45)}}
+@media (prefers-reduced-motion:reduce){.light.on i{animation:none}}
+section{padding:64px 0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.models{display:flex;flex-wrap:wrap;gap:10px}
+.models span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 20px;font-weight:600}
+.steps{counter-reset:s;display:grid;gap:14px;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 70px 18px 18px;position:relative}
+.steps li::before{content:counter(s);position:absolute;right:18px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps b{display:block}
+form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:4px;font-weight:600}
+input,select{font-family:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{background:var(--navy);color:#c3d1ee;padding:28px 0;text-align:center;font-size:15px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">برمجة وصيانة كمبيوتر فولكس</div>
+      <a class="call" href="tel:+201000000000">اتصل بنا</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>كودنج عربيتك الفولكس عند متخصصين.</h1>
+        <p>كودنج وتخصيص لخصائص عربيتك الفولكس حسب موديلها. نوضح لك اللي ممكن يتعمل قبل ما نبدأ، وبنقولك السعر قبل التنفيذ.</p>
+        <a class="btn" href="#book">احجز موعد صيانة</a>
+      </div>
+      <div class="dash" aria-hidden="true">
+        <div class="light on"><i>⚙</i>المحرك</div>
+        <div class="light off"><i>◎</i>الفرامل</div>
+        <div class="light on"><i>⛽</i>الوقود</div>
+        <div class="light off"><i>🔋</i>البطارية</div>
+        <div class="light off"><i>❄</i>التكييف</div>
+        <div class="light on"><i>🛞</i>الإطارات</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="services"><div class="wrap">
+  <h2>خدماتنا</h2>
+  <p class="sub">متخصصين في كودنج عربيات فولكس فاجن.</p>
+  <div class="grid">
+    <div class="card"><h3>تفعيل خصائص مخفية</h3><p>تفعيل ميزات موجودة في عربيتك وغير مفعّلة من المصنع، حسب الموديل.</p></div>
+    <div class="card"><h3>تخصيص الإضاءة</h3><p>ضبط الإضاءة النهارية وإضاءة الانعطاف وإضاءة الترحيب.</p></div>
+    <div class="card"><h3>تخصيص الراحة والمرايا</h3><p>ضبط القفل التلقائي والمرايا والنوافذ حسب راحتك.</p></div>
+    <div class="card"><h3>تخصيص الشاشة والعدادات</h3><p>تعديل شكل العدادات وإعدادات الشاشة الداخلية.</p></div>
+    
+    
+  </div>
+</div></section>
+
+<section style="background:var(--surface)"><div class="wrap">
+  <h2>الموديلات اللي بنخدمها</h2>
+  <p class="sub">لو موديلك مش موجود، اسأل وهنرد عليك.</p>
+  <div class="models"><span>جولف</span><span>باسات</span><span>تيجوان</span><span>جيتا</span><span>بولو</span><span>تواريج</span><span>سيروكو</span><span>أرتيون</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>إزاي بنشتغل</h2>
+  <p class="sub">خطوات واضحة من أول الحجز لحد الاستلام.</p>
+  <ol class="steps">
+    <li><b>تحجز موعد</b>اكتب بياناتك ونوع العربية والمشكلة.</li>
+    <li><b>فحص التوافق</b>نتأكد من الموديل ووحداته وإيه المتاح تكويده.</li>
+    <li><b>عرض سعر</b>نقولك التكلفة والوقت قبل أي تنفيذ.</li>
+    <li><b>تنفيذ واستلام</b>نكوّد ونسلمك العربية مع تقرير بالشغل.</li>
+  </ol>
+</div></section>
+
+<section id="book" style="background:var(--surface)"><div class="wrap">
+  <h2>احجز موعدك</h2>
+  <p class="sub">هنكمل معاك على واتساب لتأكيد الموعد.</p>
+  <form id="f">
+    <label>الاسم<input id="n" required autocomplete="name"></label>
+    <label>رقم الموبايل<input id="p" type="tel" required autocomplete="tel"></label>
+    <label>الموديل
+      <select id="m"><option>جولف</option><option>باسات</option><option>تيجوان</option><option>جيتا</option><option>بولو</option><option>تواريج</option><option>موديل آخر</option></select>
+    </label>
+    <label>الخدمة المطلوبة
+      <select id="s"><option>تفعيل خصائص مخفية</option><option>تخصيص الإضاءة</option><option>تخصيص الراحة والمرايا</option><option>تخصيص الشاشة والعدادات</option><option>خدمة أخرى</option></select>
+    </label>
+    <button class="btn" type="submit">إرسال الحجز على واتساب</button>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">العنوان: القاهرة، مصر · الهاتف: 01000000000 · يوميًا من 9 ص إلى 8 م</div></footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var g=function(i){return document.getElementById(i).value};
+  var t='أريد حجز موعد كودنج%0Aالاسم: '+encodeURIComponent(g('n'))+'%0Aالموبايل: '+encodeURIComponent(g('p'))+'%0Aالموديل: '+encodeURIComponent(g('m'))+'%0Aالخدمة: '+encodeURIComponent(g('s'));
+  window.open('https://wa.me/201000000000?text='+t,'_blank','noopener');
+});
+</script>
+</body>
+</html>
